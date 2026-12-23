@@ -1,108 +1,63 @@
 # Portfolio : Ahmed Muhammad
 
-Mon portfolio, pour présenter mes projets et mon parcours. Je cherche un stage
-data de 8 à 10 semaines à partir du 7 avril 2027.
+Mon portfolio, avec mes projets et mon parcours.
+Je cherche un **stage data de 8 à 10 semaines à partir du 7 avril 2027**.
 
-## Pourquoi ce site
+**(https://ahmed-muhammad-portfolio.vercel.app)**
 
-L'idée m'est venue en jouant à Persona 5 Royal. J'ai adoré l'univers et le style
-graphique : les grands aplats rouges et noirs, les titres découpés, les bandes
-qui glissent d'une page à l'autre. J'ai voulu retrouver cette ambiance pour
-présenter mes projets. C'est mon premier projet de la licence, et j'ai voulu le
-faire bien.
+## Pourquoi ce style ?
 
-## Ce que contient le site
+J'ai joué à Persona 5 Royal et j'ai grave accroché à son style, sa été mon jeu de l'année, le rouge et le
+noir, les titres découpés, les transitions entre les menus. J'ai voulu la même
+ambiance pour présenter mes projets. C'est mon premier projet de la licence,
+donc j'ai voulu le faire bien.
 
-- **Accueil** : qui je suis et ce que je cherche
-- **Projets** : mes travaux, avec des filtres par catégorie et un bouton pour
-  tester le projet en ligne ou voir son code
-- **Compétences** : les langages, outils et librairies que j'utilise
-- **Parcours** : formation, engagements, expérience
-- **Contact** : mes coordonnées
+## Avec quoi c'est fait
 
-## Technologies
+- HTML, CSS et JavaScript, sans framework ni build
+- Les données sont dans des fichiers JSON (dossier `data/`), comme ça j'ajoute
+  un projet sans toucher au code
+- Web Audio API pour les sons
+- Hébergé sur Vercel : chaque push sur `main` met le site à jour
 
-- **HTML, CSS et JavaScript** (modules ES), sans framework et sans étape de build
-- Les données (projets, compétences, parcours) sont dans des fichiers JSON du
-  dossier `data/`, pour ajouter un projet sans toucher au code
-- Les sons sont lus avec la Web Audio API
-- Hébergement : Vercel, site statique
+## Le lancer en local
 
-## Crédits
+Ouvrir `index.html` directement ne marche pas (à cause de `fetch`), il faut un
+petit serveur :
 
-- Sons : issus de Persona 5, © ATLUS / SEGA
-- Portraits : générés avec ChatGPT
-- Police : Anton et Big Shoulders Display (Google Fonts)
-- Site personnel, non officiel.
+```bash
+python -m http.server
+```
 
-## Lancer le site en local
-
-Le site charge ses donnees avec `fetch`, ce qui ne fonctionne pas en ouvrant
-directement le fichier `index.html`. Il faut un serveur local :
-
-- **Avec VS Code** : extension *Live Server*, puis clic droit sur `index.html`
-  et « Open with Live Server »
-- **Avec Node** : `npx serve` dans ce dossier
-- **Avec Python** : `python -m http.server` puis ouvrir `localhost:8000`
+Puis aller sur `localhost:8000`.
 
 ## Ajouter un projet
 
-Tout se passe dans `data/projets.json`. Une entree ressemble a ceci :
+On ajoute une entrée dans `data/projets.json`, en copiant le format d'une autre :
 
-```json
-{
-  "nom": "nom-du-depot-github",
-  "titre": "Titre affiche",
-  "categorie": "Web",
-  "vitrine": false,
-  "technos": ["JavaScript"],
-  "description": "Une phrase sur ce que fait le projet.",
-  "pointFort": "Ce que ce projet prouve que tu sais faire.",
-  "lien": "https://github.com/ahmed-muhammad7/nom-du-depot",
-  "demo": "",
-  "dateMaj": "2026-12-12",
-  "etoiles": 0
-}
-```
+- `categorie` : doit exister dans la liste `categories`
+- `vitrine: true` : met le projet dans « Sélection »
+- `demo` : affiche le bouton « Tester »
+- `lien` : affiche le bouton « Voir le code »
 
-- `vitrine: true` place le projet dans la section « Selection », en haut
-- chaque entree de `technos` devient un badge en haut a droite de la carte :
-  mettre le langage principal en premier
-- `categorie` doit figurer dans le tableau `categories` du meme fichier
-- `demo` : adresse du projet en ligne, affiche le bouton « Tester »
-- `lien` : adresse du depot, affiche le bouton « Voir le code ». S'il est vide, la
-  carte indique « Non publie sur GitHub »
+## Le scan automatique
 
-## Modifier le parcours et les competences
+Chaque dimanche à 17h45, un agent IA regarde mon GitHub. S'il trouve un vrai
+nouveau projet (pas les TP ni les tests), il prépare sa fiche sur une branche
+`scan/date`. Je relis, et si c'est bon je merge. **Rien n'est publié sans moi.**
 
-- `data/parcours.json` : formation, engagements, experience, certifications et
-  centres d'interet
-- `data/competences.json` : les blocs de competences, dans l'ordre d'affichage
-
-## Les images d'avatar
-
-Quatre images JPG dans `assets/images/`, une par section sauf Competences : `avatar-accueil.jpg`,
-`avatar-projets.jpg`, `avatar-parcours.jpg` et
-`avatar-contact.jpg`. Pour en changer une, garder le meme nom de fichier.
-
-Format conseille : environ 800 x 950 px, visage dans la moitie haute.
-
-Si une image manque, le panneau est simplement cache : le site ne casse pas.
-
-## Deploiement sur Vercel
-
-1. Pousser ce dossier sur GitHub
-2. Sur vercel.com, « Add New Project » et choisir le depot
-3. Framework Preset : *Other*. Aucune commande de build, aucun dossier de sortie
-4. Deployer
-
-Chaque `git push` redeploie le site automatiquement.
-
-## Raccourcis clavier
+## Au clavier
 
 | Touche | Action |
 |---|---|
-| Fleches gauche et droite | Changer de section |
-| Fleches haut et bas | Passer d'un element a l'autre (SELECT) |
-| Entree | Ouvrir l'element selectionne (CONFIRM) |
-| Echap | Revenir a la section precedente (BACK) |
+| ← → | Changer de section |
+| ↑ ↓ | Passer d'un élément à l'autre |
+| Entrée | Ouvrir |
+| Échap | Retour |
+
+## Crédits
+
+- Sons : Persona 5, © ATLUS / SEGA
+- Portraits : générés avec ChatGPT
+- Polices : Anton et Big Shoulders Display (Google Fonts)
+- Site personnel, non officiel
