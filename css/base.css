@@ -1,0 +1,116 @@
+/* ==========================================================================
+   base.css — les réglages de tout le site
+   Couleurs, polices, vitesses : on change une valeur ici et ça change partout.
+   ========================================================================== */
+
+:root {
+  /* Trois couleurs, pas plus. Le rouge est réservé à ce qui est important. */
+  --rouge: #de0011; /* assez foncé pour bien lire du blanc dessus */
+  --rouge-sombre: #a3000c;
+  --noir: #0d0d0d;
+  --noir-doux: #1a1a1a;
+  --blanc: #f2f2f2;
+  --gris: #8a8a8a;
+
+  /* L'inclinaison de presque tous les blocs. */
+  --inclinaison: -10deg;
+
+  /* La durée des animations. Elles sont courtes, pour un effet net et rapide. */
+  --duree-coupe: 120ms;
+  --duree-glisse: 150ms;
+
+  /* La hauteur des barres du haut et du bas. */
+  --hauteur-ath: 48px;
+
+  /* Les polices d'écriture. Si la première ne charge pas, on prend la suivante. */
+  --police-titre: 'Anton', 'Arial Narrow', sans-serif;
+  --police-texte: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* Quand on se déplace au clavier, garde une marge pour que l'élément ne soit pas
+     caché derrière une barre. */
+  scroll-padding: calc(var(--hauteur-ath) + 24px) 0;
+}
+
+body {
+  background-color: var(--noir);
+  color: var(--blanc);
+  font-family: var(--police-texte);
+  font-size: 18px;
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Les titres : épais et en majuscules. */
+h1,
+h2,
+h3 {
+  font-family: var(--police-titre);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+a {
+  color: var(--blanc);
+  text-decoration: none;
+  transition: color var(--duree-coupe) steps(2);
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--rouge);
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Message affiché seulement si JavaScript est désactivé. */
+.sans-script {
+  background-color: var(--rouge);
+  bottom: var(--hauteur-ath);
+  left: 0;
+  padding: 12px 2vw;
+  position: fixed;
+  right: 0;
+  z-index: 5;
+}
+
+/* Le cadre rouge autour de l'élément où on est, quand on navigue au clavier. */
+:focus-visible {
+  outline: 3px solid var(--rouge);
+  outline-offset: 3px;
+}
+
+/* Certaines personnes désactivent les animations sur leur appareil (elles
+   peuvent donner la nausée) : dans ce cas, on les coupe ici. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

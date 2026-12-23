@@ -1,0 +1,105 @@
+/* ==========================================================================
+   titres.css — le style des lettres découpées
+   C'est js/titres.js qui choisit. Chaque lettre reçoit trois choses :
+   - un style       : blanche, noire, rouge, nue ou contour
+   - une inclinaison : de r1 à r5
+   - une taille      : de t1 à t3
+   ========================================================================== */
+
+/* Invisible à l'écran, mais lu par les lecteurs d'écran (personnes aveugles). */
+.visuellement-cache {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* Plus d'espace entre les lignes, parce que les lettres penchées dépassent. */
+.titre-decoupe {
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+/* Un mot n'est jamais coupé en deux. */
+.titre-decoupe__mot {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* --- Ce que toutes les lettres ont en commun ---------------------------- */
+
+.lettre {
+  display: inline-block;
+  line-height: 1;
+  padding: 0.04em 0.07em 0.02em;
+  /* Les lettres se chevauchent un peu, comme des bouts de papier collés. */
+  margin-right: -0.03em;
+  position: relative;
+}
+
+/* --- Les styles --------------------------------------------------------- */
+
+/* Blanche sur fond noir, avec un cadre blanc. */
+.lettre--blanche {
+  background-color: var(--noir);
+  border: 0.05em solid var(--blanc);
+  color: var(--blanc);
+}
+
+/* Noire sur fond blanc, avec un double contour pour bien ressortir partout. */
+.lettre--noire {
+  background-color: var(--blanc);
+  box-shadow: 0 0 0 0.035em var(--noir), 0 0 0 0.07em var(--blanc);
+  color: var(--noir);
+}
+
+/* Blanche sur fond rouge. */
+.lettre--rouge {
+  background-color: var(--rouge);
+  color: var(--blanc);
+}
+
+/* Juste la lettre, sans fond. */
+.lettre--nue {
+  color: var(--blanc);
+  padding-left: 0.02em;
+  padding-right: 0.02em;
+}
+
+/* Lettre vide : on voit seulement son contour. */
+.lettre--contour {
+  -webkit-text-stroke: 0.035em var(--blanc);
+  color: transparent;
+}
+
+/* En minuscule. */
+.lettre--minuscule {
+  text-transform: lowercase;
+}
+
+/* --- Les inclinaisons --------------------------------------------------- */
+
+.lettre--r1 { transform: rotate(-9deg) translateY(0.04em); }
+.lettre--r2 { transform: rotate(-4deg) translateY(-0.05em); }
+.lettre--r3 { transform: rotate(0deg); }
+.lettre--r4 { transform: rotate(5deg) translateY(0.06em); }
+.lettre--r5 { transform: rotate(9deg) translateY(-0.03em); }
+
+/* --- Les tailles -------------------------------------------------------- */
+
+.lettre--t1 { font-size: 0.78em; }
+.lettre--t2 { font-size: 0.92em; }
+.lettre--t3 { font-size: 1.12em; }
+
+/* Sans fond et en tout petit, la lettre se voit mal : on l'agrandit un peu. */
+.lettre--nue.lettre--t1 { font-size: 0.92em; }
+
+/* --- Les petits titres -----------------------------------------------------
+   On les penche moins, pour qu'ils restent faciles à lire. */
+
+.groupe-projets__titre.titre-decoupe .lettre--r1 { transform: rotate(-5deg); }
+.groupe-projets__titre.titre-decoupe .lettre--r5 { transform: rotate(5deg); }

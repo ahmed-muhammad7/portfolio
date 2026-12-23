@@ -1,0 +1,103 @@
+/* ==========================================================================
+   animations.css — le fond qui bouge et les mouvements
+   Tout est dessiné en CSS, il n'y a aucune image.
+   ========================================================================== */
+
+/* --- Le fond ------------------------------------------------------------ */
+
+.fond-anime {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: fixed;
+  z-index: 0;
+}
+
+/* Les rayures en diagonale, qui défilent sans arrêt. */
+.fond-rayures {
+  animation: defilement-rayures 2.4s linear infinite;
+  background-image: repeating-linear-gradient(
+    115deg,
+    var(--noir-doux) 0px,
+    var(--noir-doux) 38px,
+    var(--noir) 38px,
+    var(--noir) 76px
+  );
+  height: 200%;
+  left: -50%;
+  position: absolute;
+  top: -50%;
+  width: 200%;
+}
+
+/* Deux grandes formes rouges qui grossissent et rétrécissent doucement. */
+.fond-tache {
+  background-color: var(--rouge);
+  opacity: 0.85;
+  position: absolute;
+}
+
+.fond-tache--haut {
+  animation: respiration 7s ease-in-out infinite;
+  clip-path: polygon(0 0, 100% 0, 78% 100%, 0 72%);
+  height: 46vh;
+  left: -6vw;
+  top: -8vh;
+  width: 42vw;
+}
+
+.fond-tache--bas {
+  animation: respiration 9s ease-in-out infinite reverse;
+  clip-path: polygon(22% 0, 100% 28%, 100% 100%, 0 100%);
+  bottom: -10vh;
+  height: 38vh;
+  right: -8vw;
+  width: 34vw;
+}
+
+@keyframes defilement-rayures {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(-76px, 0); }
+}
+
+@keyframes respiration {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50%      { transform: scale(1.07) rotate(1.5deg); }
+}
+
+/* --- L'arrivée d'une section -------------------------------------------- */
+
+/* Le titre arrive par la gauche, en quelques étapes nettes (steps) et non de façon fluide. */
+@keyframes entree-gauche {
+  from {
+    opacity: 0;
+    transform: skewX(var(--inclinaison)) translateX(-80px);
+  }
+  to {
+    opacity: 1;
+    transform: skewX(var(--inclinaison)) translateX(0);
+  }
+}
+
+@keyframes entree-droite {
+  from {
+    opacity: 0;
+    transform: translateX(120px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Petite secousse du bouton de menu qu'on vient de choisir. */
+@keyframes secousse {
+  0%   { transform: skewX(var(--inclinaison)) translateX(0); }
+  30%  { transform: skewX(var(--inclinaison)) translateX(14px); }
+  60%  { transform: skewX(var(--inclinaison)) translateX(-6px); }
+  100% { transform: skewX(var(--inclinaison)) translateX(0); }
+}
+
+.est-secoue {
+  animation: secousse 240ms steps(3) 1;
+}

@@ -1,0 +1,77 @@
+{
+  "groupes": [
+    {
+      "titre": "Formation",
+      "etapes": [
+        {
+          "periode": "2025 – 2028",
+          "titre": "BUT Informatique",
+          "lieu": "IUT de Paris — Rives de Seine",
+          "description": "Développement applicatif, bases de données et administration système."
+        },
+        {
+          "periode": "2025",
+          "titre": "Baccalauréat général, mention Assez bien",
+          "lieu": "Lycée Édouard Branly, Dreux",
+          "description": "Mathématiques (option Maths expertes), Sciences de l'ingénieur et Physique-chimie."
+        }
+      ]
+    },
+    {
+      "titre": "Engagements",
+      "etapes": [
+        {
+          "periode": "Juin 2026",
+          "titre": "Bénévole à VivaTech",
+          "lieu": "Salon de la tech et des startups, Paris",
+          "description": "Quatre matinées à accueillir et orienter les visiteurs, contrôler les badges et gérer les files d'attente des conférences les plus attendues, comme celle de Jeff Bezos. L'après-midi, j'allais échanger avec des startups et de grands groupes (Orange, Samsung, OVH).",
+          "lien": {
+            "texte": "Voir mon attestation",
+            "adresse": "assets/images/attestation-vivatech-2026.jpg"
+          }
+        },
+        {
+          "periode": "2026",
+          "titre": "Journée portes ouvertes de l'IUT",
+          "lieu": "IUT de Paris — Rives de Seine",
+          "description": "Accueil des lycéens et de leurs parents pour leur présenter le BUT Informatique. Plus de 6 500 visiteurs dans la journée."
+        },
+        {
+          "periode": "2025",
+          "titre": "Nuit de l'Info",
+          "lieu": "Challenge national de programmation",
+          "description": "Une nuit pour développer une plateforme web en équipe : Git, coordination et gestion du temps."
+        }
+      ]
+    },
+    {
+      "titre": "Expérience",
+      "etapes": [
+        {
+          "periode": "Déc. 2022",
+          "titre": "Stage en pharmacie",
+          "lieu": "Pharmacie de ville",
+          "description": "Gestion des stocks (méthode FIFO), réception des commandes et contact avec les clients."
+        }
+      ]
+    },
+    {
+      "titre": "Certifications",
+      "etapes": [
+        {
+          "periode": "En cours",
+          "titre": "SecNumacadémie",
+          "lieu": "ANSSI",
+          "description": ""
+        },
+        {
+          "periode": "En cours",
+          "titre": "Introduction à la cybersécurité",
+          "lieu": "Cisco",
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "centresInteret": ["Musculation", "Course à pied", "Randonnée", "Lecture", "Veille technologique"]
+}

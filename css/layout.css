@@ -1,0 +1,432 @@
+/* ==========================================================================
+   layout.css — la mise en page : sections, cartes, parcours
+   ========================================================================== */
+
+/* --- La zone du contenu ------------------------------------------------- */
+
+.contenu {
+  margin-left: 320px;
+  max-width: 820px;
+  padding: calc(var(--hauteur-ath) + 5vh) 4vw calc(var(--hauteur-ath) + 8vh);
+  position: relative;
+  z-index: 2;
+}
+
+/* Toutes les sections sont cachées, sauf celle qui a la classe est-visible. */
+.section {
+  display: none;
+}
+
+.section.est-visible {
+  display: block;
+}
+
+.section.est-visible .section__surtitre,
+.section.est-visible .section__titre {
+  /* Le titre arrive 0,2 seconde après, quand les bandes s'écartent. */
+  animation: entree-gauche var(--duree-glisse) steps(4) 200ms 1 backwards;
+}
+
+.section__surtitre {
+  background-color: var(--rouge);
+  color: var(--blanc);
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+  padding: 4px 16px;
+  text-transform: uppercase;
+  transform: skewX(var(--inclinaison));
+}
+
+.section__titre {
+  /* La taille du titre s'adapte à l'écran : entre 44 et 84 pixels. */
+  font-size: clamp(44px, 7vw, 84px);
+  margin-bottom: 24px;
+  transform: skewX(var(--inclinaison));
+}
+
+.section__texte {
+  color: var(--blanc);
+  font-size: 20px;
+  margin-bottom: 28px;
+  max-width: 54ch;
+}
+
+/* --- Les gros boutons --------------------------------------------------- */
+
+.rangee-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.bouton-action {
+  background-color: var(--blanc);
+  color: var(--noir);
+  display: inline-block;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 10px 26px;
+  text-transform: uppercase;
+  transform: skewX(var(--inclinaison));
+  transition: background-color var(--duree-coupe) steps(2),
+              color var(--duree-coupe) steps(2);
+}
+
+.bouton-action:hover,
+.bouton-action:focus-visible {
+  background-color: var(--rouge);
+  color: var(--blanc);
+}
+
+.bouton-action--secondaire {
+  background-color: transparent;
+  border: 2px solid var(--blanc);
+  color: var(--blanc);
+}
+
+/* --- Les filtres -------------------------------------------------------- */
+
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 36px;
+}
+
+.filtre {
+  border: 2px solid var(--blanc);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 5px 16px;
+  text-transform: uppercase;
+  transform: skewX(var(--inclinaison));
+  transition: background-color var(--duree-coupe) steps(2);
+}
+
+.filtre:hover {
+  background-color: var(--noir-doux);
+}
+
+.filtre.est-actif {
+  background-color: var(--rouge);
+  border-color: var(--rouge);
+}
+
+/* --- Les groupes de projets --------------------------------------------- */
+
+.groupe-projets {
+  margin-bottom: 44px;
+}
+
+.groupe-projets__titre {
+  border-bottom: 3px solid var(--rouge);
+  font-size: 22px;
+  margin-bottom: 18px;
+  padding-bottom: 4px;
+  transform: skewX(var(--inclinaison));
+}
+
+.grille-projets {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr;
+}
+
+/* --- Une carte de projet ---------------------------------------------------
+   La carte est penchée, mais on redresse le texte à l'intérieur pour qu'il reste
+   facile à lire. */
+
+.carte {
+  background-color: var(--blanc);
+  color: var(--noir);
+  display: block;
+  padding: 16px 24px;
+  position: relative;
+  transform: skewX(var(--inclinaison));
+  transition: transform var(--duree-coupe) steps(2),
+              background-color var(--duree-coupe) steps(2),
+              color var(--duree-coupe) steps(2);
+  width: 100%;
+}
+
+/* On décale certaines cartes vers la droite pour faire un escalier. */
+.carte:nth-child(2n) { margin-left: 26px; }
+.carte:nth-child(3n) { margin-left: 14px; }
+
+/* La carte devient rouge quand on passe dessus, ou quand un de ses boutons est
+   sélectionné. Sauf si elle n'a rien à ouvrir. */
+.carte:not(.carte--sans-lien):hover,
+.carte:focus-within {
+  background-color: var(--rouge);
+  color: var(--blanc);
+  transform: skewX(var(--inclinaison)) translateX(18px) scale(1.02);
+}
+
+.carte__interieur {
+  transform: skewX(calc(var(--inclinaison) * -1));
+}
+
+/* Les étiquettes des technos, collées en haut à droite. */
+.carte__badges {
+  display: flex;
+  gap: 4px;
+  position: absolute;
+  right: 18px;
+  top: -8px;
+}
+
+.carte__badge {
+  background-color: var(--noir);
+  border: 2px solid var(--blanc);
+  color: var(--blanc);
+  font-family: var(--police-titre);
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  padding: 7px 14px;
+  text-transform: uppercase;
+}
+
+/* Quand la carte est rouge, les étiquettes passent en blanc pour rester visibles. */
+.carte:not(.carte--sans-lien):hover .carte__badge,
+.carte:focus-within .carte__badge {
+  background-color: var(--blanc);
+  border-color: var(--noir);
+  color: var(--noir);
+}
+
+.carte__titre {
+  font-size: 26px;
+}
+
+.carte__categorie {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.carte__description {
+  font-size: 17px;
+  margin: 6px 0 4px;
+}
+
+.note-scan {
+  color: var(--gris);
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Le point fort du projet, avec un trait rouge à gauche. */
+.carte__point-fort {
+  border-left: 4px solid var(--rouge);
+  font-size: 17px;
+  font-weight: 700;
+  margin: 6px 0;
+  padding-left: 10px;
+}
+
+.carte:not(.carte--sans-lien):hover .carte__point-fort,
+.carte:focus-within .carte__point-fort {
+  border-color: var(--blanc);
+}
+
+/* Les boutons « Tester » et « Voir le code ». */
+.carte__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0 2px;
+}
+
+.carte__lien {
+  background-color: var(--noir);
+  color: var(--blanc);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 4px 16px;
+  text-transform: uppercase;
+  transform: skewX(var(--inclinaison));
+}
+
+/* Le bouton choisi passe en blanc. */
+.carte__lien:hover,
+.carte__lien:focus-visible,
+.carte__lien.est-selectionne {
+  background-color: var(--blanc);
+  color: var(--noir);
+  outline-color: var(--blanc);
+}
+
+.carte__mention {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  opacity: 0.6;
+  text-transform: uppercase;
+}
+
+/* --- Les compétences ---------------------------------------------------- */
+
+.grille-competences {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.bloc-competence {
+  background-color: var(--noir-doux);
+  border-left: 5px solid var(--rouge);
+  padding: 16px 20px;
+}
+
+.bloc-competence__titre {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.bloc-competence__liste {
+  color: var(--blanc);
+  font-size: 17px;
+}
+
+/* --- Le parcours -----------------------------------------------------------
+   La date à gauche, le détail à droite. */
+
+.liste-etapes {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.etape {
+  align-items: start;
+  background-color: var(--noir-doux);
+  border-left: 5px solid var(--rouge);
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 120px 1fr;
+  padding: 16px 20px;
+}
+
+.etape__periode {
+  background-color: var(--blanc);
+  color: var(--noir);
+  font-family: var(--police-titre);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  padding: 3px 10px;
+  text-align: center;
+  transform: skewX(var(--inclinaison));
+  white-space: nowrap;
+}
+
+.etape__titre {
+  font-size: 23px;
+  line-height: 1.2;
+}
+
+.etape__lieu {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+  text-transform: uppercase;
+}
+
+.etape__description {
+  font-size: 17px;
+  margin-top: 4px;
+}
+
+.etape__lien {
+  border-bottom: 2px solid var(--rouge);
+  display: inline-block;
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.interets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.interets__element {
+  border: 2px solid var(--blanc);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 5px 16px;
+  text-transform: uppercase;
+  transform: skewX(var(--inclinaison));
+}
+
+/* --- Le contact --------------------------------------------------------- */
+
+.liste-contact {
+  font-size: 21px;
+  max-width: 440px;
+}
+
+.liste-contact li {
+  border-bottom: 2px solid var(--noir-doux);
+  padding: 10px 0;
+}
+
+/* La mention pour les sons : petite et grise, mais on peut la lire. */
+.note-credits {
+  color: var(--gris);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  margin-top: 56px;
+  max-width: 440px;
+}
+
+/* --- Sur téléphone ------------------------------------------------------ */
+
+@media (max-width: 900px) {
+  .contenu {
+    margin-left: 0;
+    /* Les coins des cartes dépassent de l'écran : on coupe ce qui dépasse, sinon la
+       page devient trop large. */
+    overflow-x: clip;
+    padding-top: calc(var(--hauteur-ath) + 84px);
+  }
+
+  .carte:nth-child(2n),
+  .carte:nth-child(3n) {
+    margin-left: 0;
+  }
+
+  /* Dans le parcours, la date passe au-dessus du détail. */
+  .etape {
+    gap: 10px;
+    grid-template-columns: 1fr;
+  }
+
+  .etape__periode {
+    justify-self: start;
+  }
+
+  /* On descend un peu le texte pour laisser la place aux étiquettes. */
+  .carte {
+    padding-top: 26px;
+  }
+
+  /* Étiquettes plus petites, pour en mettre trois sur la même ligne. */
+  .carte__badge {
+    font-size: 13px;
+    padding: 5px 9px;
+  }
+}

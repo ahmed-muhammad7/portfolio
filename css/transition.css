@@ -1,0 +1,61 @@
+/* ==========================================================================
+   transition.css — l'animation quand on change de section
+   Trois bandes couvrent l'écran d'un coup, puis partent l'une après l'autre :
+   la rouge, la blanche, la noire. C'est js/transition.js qui la lance.
+   ========================================================================== */
+
+/* En temps normal, les bandes sont cachées. */
+.transition {
+  --sens: -1; /* le sens : -1 vers la gauche, 1 vers la droite */
+  display: none;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: fixed;
+  /* z-index, c'est l'ordre des couches. Les bandes passent devant le contenu (2)
+     mais derrière le menu (3) et les barres (4), qu'on voit donc toujours. */
+  z-index: 2;
+}
+
+.transition--retour {
+  --sens: 1;
+}
+
+.transition.est-lancee {
+  display: block;
+}
+
+/* Les bandes sont plus larges que l'écran, pour ne pas voir de trou dans les
+   coins. */
+.transition__bande {
+  animation: depart-bande var(--duree-glisse) steps(4) both;
+  inset: 0 -30vw;
+  position: absolute;
+}
+
+/* Chaque bande part un peu après la précédente. */
+.transition__bande--noire {
+  animation-delay: 140ms;
+  background-color: var(--noir);
+}
+
+.transition__bande--blanche {
+  animation-delay: 70ms;
+  background-color: var(--blanc);
+}
+
+.transition__bande--rouge {
+  background-color: var(--rouge);
+}
+
+@keyframes depart-bande {
+  from { transform: skewX(var(--inclinaison)) translateX(0); }
+  to   { transform: skewX(var(--inclinaison)) translateX(calc(var(--sens) * 110%)); }
+}
+
+/* Si la personne a désactivé les animations, on n'affiche pas les bandes. */
+@media (prefers-reduced-motion: reduce) {
+  .transition.est-lancee {
+    display: none;
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "groupes": [
+    {
+      "titre": "Data et analyse",
+      "elements": ["Power BI", "Power Query", "Excel (TCD)", "VBA", "Langage M", "Nettoyage de données"]
+    },
+    {
+      "titre": "Python et ses librairies",
+      "elements": ["pandas (nettoyage)", "requests (API)", "psycopg2 (PostgreSQL)", "python-dotenv (clés secrètes)"]
+    },
+    {
+      "titre": "Bases de données",
+      "elements": ["PostgreSQL", "MySQL", "MariaDB", "SQLite", "Oracle", "Access", "Supabase", "Modélisation (MCD / MLD)"]
+    },
+    {
+      "titre": "Langages",
+      "elements": ["Python", "SQL", "PL/pgSQL", "Java", "JavaScript", "C", "PHP", "Assembleur"]
+    },
+    {
+      "titre": "Web",
+      "elements": ["HTML5", "CSS3", "Node.js", "API REST", "Accessibilité (RGAA)"]
+    },
+    {
+      "titre": "Systèmes et réseaux",
+      "elements": ["Linux (Debian, Ubuntu)", "Bash", "Windows 10/11", "Windows Server", "VirtualBox", "Cisco Packet Tracer", "TCP/IP, DNS, DHCP"]
+    },
+    {
+      "titre": "Outils",
+      "elements": ["Git / GitHub", "GitHub Actions", "VS Code", "JetBrains", "Eclipse", "Looping", "Pack Office"]
+    },
+    {
+      "titre": "Gestion de projet",
+      "elements": ["Méthode agile (Scrum)", "Cycle en V"]
+    },
+    {
+      "titre": "Langues",
+      "elements": ["Français", "Pendjabi (B2)", "Anglais (B1)", "Allemand (A1)", "Arabe (en cours)"]
+    }
+  ]
+}

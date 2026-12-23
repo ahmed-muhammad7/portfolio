@@ -1,0 +1,140 @@
+/* ==========================================================================
+   ath.css — les barres du haut et du bas, et les boutons façon manette
+   La hauteur des barres (--hauteur-ath) est dans base.css, parce que le menu et
+   le contenu s'en servent aussi pour ne pas passer dessous.
+   ========================================================================== */
+
+.ath {
+  align-items: center;
+  background-color: var(--noir);
+  display: flex;
+  font-family: var(--police-titre);
+  font-size: 14px;
+  gap: 20px;
+  height: var(--hauteur-ath);
+  justify-content: space-between;
+  left: 0;
+  letter-spacing: 0.1em;
+  padding: 0 2vw;
+  position: fixed;
+  right: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  z-index: 4;
+}
+
+.ath--haut {
+  border-bottom: 3px solid var(--blanc);
+  top: 0;
+}
+
+.ath--bas {
+  border-top: 3px solid var(--blanc);
+  bottom: 0;
+}
+
+.ath__identite,
+.ath__lieu,
+.ath__heure {
+  transform: skewX(var(--inclinaison));
+}
+
+.ath__droite {
+  align-items: center;
+  display: flex;
+  gap: 20px;
+}
+
+/* L'heure, sur une étiquette blanche. */
+.ath__heure {
+  background-color: var(--blanc);
+  color: var(--noir);
+  padding: 2px 14px;
+}
+
+/* --- Les boutons façon manette ------------------------------------------ */
+
+.manette {
+  display: flex;
+  gap: 6px;
+}
+
+.manette__bouton {
+  align-items: center;
+  display: flex;
+  font-size: 14px;
+  gap: 8px;
+  letter-spacing: 0.1em;
+  padding: 4px 12px;
+  text-transform: uppercase;
+  transform: skewX(var(--inclinaison));
+  transition: background-color var(--duree-coupe) steps(2);
+}
+
+.manette__bouton:hover:enabled,
+.manette__bouton:active:enabled {
+  background-color: var(--rouge);
+}
+
+/* Bouton qui ne sert à rien dans cette section : il devient pâle. */
+.manette__bouton:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+/* La touche du clavier, dessinée comme un petit carré. */
+.manette__touche {
+  border: 2px solid currentColor;
+  font-family: var(--police-texte);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 1;
+  padding: 3px 7px;
+}
+
+/* Les flèches sont trop petites dans la police du site, donc on utilise Arial. */
+.manette__touche--fleches {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  padding: 2px 5px;
+}
+
+/* --- Ce qui est sélectionné --------------------------------------------- */
+
+.est-selectionne {
+  outline: 3px solid var(--rouge);
+  outline-offset: 3px;
+}
+
+/* --- Sur téléphone ---------------------------------------------------------
+   On touche directement l'écran : seul le bouton BACK est encore utile. */
+
+@media (max-width: 900px) {
+  /* Le menu reste collé en haut sur téléphone : on compte aussi sa hauteur. */
+  html {
+    scroll-padding-top: calc(var(--hauteur-ath) + 84px);
+  }
+
+  .ath {
+    font-size: 13px;
+    gap: 10px;
+    padding: 0 4vw;
+  }
+
+  .ath__lieu,
+  .manette__touche,
+  #bouton-select,
+  #bouton-confirm {
+    display: none;
+  }
+
+  .manette {
+    gap: 2px;
+  }
+
+  .manette__bouton {
+    font-size: 13px;
+    padding: 6px 9px;
+  }
+}

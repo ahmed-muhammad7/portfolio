@@ -1,0 +1,159 @@
+{
+  "pseudoGithub": "ahmed-muhammad7",
+  "dernierScan": "2026-12-13",
+  "listeNoire": [
+    "Tp1qualitedev",
+    "R3.01-A-TP1"
+  ],
+  "categories": [
+    "Bases de données",
+    "Web",
+    "Java",
+    "C"
+  ],
+  "projets": [
+    {
+      "nom": "pokemon-card-analyse",
+      "titre": "Suivi du prix des cartes Pokémon",
+      "categorie": "Bases de données",
+      "vitrine": true,
+      "technos": ["Python", "pandas", "PostgreSQL"],
+      "description": "Pipeline de données en Python : récupération des prix de plus de 850 cartes via l'API TCGdex, nettoyage avec pandas, historique dans PostgreSQL (Supabase) et collecte automatisée avec GitHub Actions. Prochaine étape : repérer les prix anormaux.",
+      "pointFort": "Toute la chaîne, de l'API à la base, avec contrôle qualité et sans doublons.",
+      "lien": "https://github.com/ahmed-muhammad7/pokemon-card-analyse",
+      "demo": "",
+      "dateMaj": "2026-12-13",
+      "etoiles": 0
+    },
+    {
+      "nom": "analyse-donnees-sante",
+      "titre": "Analyse de données de santé",
+      "categorie": "Bases de données",
+      "vitrine": true,
+      "technos": ["SQL", "Power Query"],
+      "description": "Nettoyage avec Power Query de gros fichiers CSV sur les médicaments et leurs génériques, modélisation relationnelle, puis requêtes SQL (jointures, agrégations) pour en tirer des statistiques.",
+      "pointFort": "Valeurs manquantes, cohérence des données et intégrité entre les tables.",
+      "lien": "",
+      "demo": "",
+      "dateMaj": "2026-12-12",
+      "etoiles": 0
+    },
+    {
+      "nom": "base-postgresql-power-bi",
+      "titre": "Base PostgreSQL et tableaux de bord",
+      "categorie": "Bases de données",
+      "vitrine": true,
+      "technos": ["PostgreSQL", "Power BI", "Supabase"],
+      "description": "Conception d'une base de A à Z : modèles MCD et MLD sous Looping, déploiement sur Supabase par scripts SQL, contraintes d'intégrité, puis indicateurs (KPI) visualisés dans Power BI.",
+      "pointFort": "Toute la chaîne, du modèle conceptuel au tableau de bord.",
+      "lien": "",
+      "demo": "",
+      "dateMaj": "2026-12-12",
+      "etoiles": 0
+    },
+    {
+      "nom": "Site_Nuit_de_l-info_2025",
+      "titre": "Nuit de l'Info 2025",
+      "categorie": "Web",
+      "vitrine": true,
+      "technos": ["JavaScript", "HTML", "CSS"],
+      "description": "Jeu web sur le numérique responsable, créé en une nuit par une équipe de 12 : un scénario en 5 chapitres, des quiz avec score en direct et une progression sauvegardée dans le navigateur.",
+      "pointFort": "12 heures chrono, en équipe, du cahier des charges au déploiement.",
+      "lien": "https://github.com/ahmed-muhammad7/Site_Nuit_de_l-info_2025",
+      "demo": "",
+      "dateMaj": "2026-09-24",
+      "etoiles": 2
+    },
+    {
+      "nom": "Kdou_Database_Project",
+      "titre": "Audit et modélisation Kdou",
+      "categorie": "Bases de données",
+      "vitrine": true,
+      "technos": ["SQL", "Excel", "HTML"],
+      "description": "Audit de données sous Excel, modélisation relationnelle (MCD / MLD) et requêtes SQL avancées pour appuyer une stratégie éco-responsable. Les résultats sont présentés sur un site interactif.",
+      "pointFort": "De la donnée brute à la recommandation métier.",
+      "lien": "https://github.com/ahmed-muhammad7/Kdou_Database_Project",
+      "demo": "",
+      "dateMaj": "2026-02-11",
+      "etoiles": 1
+    },
+    {
+      "nom": "Pokedle",
+      "titre": "Pokedle",
+      "categorie": "Web",
+      "vitrine": true,
+      "technos": ["JavaScript", "HTML", "CSS"],
+      "description": "Un Pokémon à deviner chaque jour parmi 1025. Données récupérées via l'API GraphQL de PokéAPI, recherche en français avec autocomplétion et partie sauvegardée, le tout en JavaScript sans framework.",
+      "pointFort": "Projet personnel, logique de comparaison et gestion d'état côté client.",
+      "lien": "https://github.com/ahmed-muhammad7/Pokedle",
+      "demo": "https://ahmed-muhammad7.github.io/Pokedle/",
+      "dateMaj": "2026-10-18",
+      "etoiles": 0
+    },
+    {
+      "nom": "Gestion_Scolarite_BUT-C",
+      "titre": "Gestion de scolarité",
+      "categorie": "C",
+      "vitrine": false,
+      "technos": ["C"],
+      "description": "Interpréteur de commandes qui gère les étudiants, les notes et les jurys d'un BUT : moyennes par UE, compensations, passage d'année et bilan de promotion. Mon premier projet en C.",
+      "pointFort": "Manipulation de structures et de fichiers en C.",
+      "lien": "https://github.com/ahmed-muhammad7/Gestion_Scolarite_BUT-C",
+      "demo": "",
+      "dateMaj": "2026-02-11",
+      "etoiles": 1
+    },
+    {
+      "nom": "Crazy-circus-game",
+      "titre": "Crazy Circus",
+      "categorie": "C",
+      "vitrine": false,
+      "technos": ["C"],
+      "description": "Adaptation en C du jeu de société Crazy Circus : piles pour représenter les podiums, lecture d'un fichier de configuration et gestion dynamique de la mémoire.",
+      "pointFort": "Boucle de jeu et validation des entrées en console.",
+      "lien": "https://github.com/ahmed-muhammad7/Crazy-circus-game",
+      "demo": "",
+      "dateMaj": "2026-02-22",
+      "etoiles": 0
+    },
+    {
+      "nom": "Snake.java",
+      "titre": "Snake",
+      "categorie": "Java",
+      "vitrine": false,
+      "technos": ["Java"],
+      "description": "Le jeu Snake en Java avec Swing et AWT : boucle de jeu cadencée par un Timer, détection des collisions, score en direct et bouton pour rejouer.",
+      "pointFort": "Programmation orientée objet et gestion du temps réel.",
+      "lien": "https://github.com/ahmed-muhammad7/Snake.java",
+      "demo": "",
+      "dateMaj": "2026-04-07",
+      "etoiles": 0
+    },
+    {
+      "nom": "SAE-S2.02",
+      "titre": "Exploration de graphes",
+      "categorie": "Java",
+      "vitrine": false,
+      "technos": ["Java"],
+      "description": "Application Java pour créer et explorer des graphes orientés : matrice et liste d'adjacence, import et export PlantUML, interface graphique et tests JUnit 5. Projet mené à quatre.",
+      "pointFort": "Structures de données, tests unitaires et travail en équipe sur deux sprints.",
+      "lien": "https://github.com/ahmed-muhammad7/SAE-S2.02",
+      "demo": "",
+      "dateMaj": "2026-06-08",
+      "etoiles": 0
+    },
+    {
+      "nom": "SAE-2.01",
+      "titre": "Memory",
+      "categorie": "Web",
+      "vitrine": false,
+      "technos": ["JavaScript"],
+      "description": "Jeu de Memory développé à quatre : niveaux à débloquer, mode sans fin, classement des 10 meilleurs temps et thèmes qui changent selon la saison.",
+      "pointFort": "Manipulation du DOM, échanges avec une API et travail en équipe sur Git.",
+      "lien": "https://github.com/ahmed-muhammad7/SAE-2.01",
+      "demo": "https://ahmed-muhammad7.github.io/SAE-2.01/",
+      "dateMaj": "2026-06-08",
+      "etoiles": 0
+    }
+  ]
+}

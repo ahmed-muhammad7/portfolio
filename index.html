@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ahmed Muhammad — Portfolio</title>
+    <meta
+      name="description"
+      content="Ahmed Muhammad, étudiant en BUT Informatique à Paris, cherche un stage data de 8 à 10 semaines à partir du 7 avril 2027. Projets SQL, PostgreSQL, Power BI et web."
+    />
+
+    <!-- L'icône affichée dans l'onglet -->
+    <link rel="icon" href="assets/images/icone.svg" type="image/svg+xml" />
+
+    <!-- L'aperçu affiché quand on partage le lien (LinkedIn, Discord...) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="Ahmed Muhammad — Portfolio" />
+    <meta
+      property="og:description"
+      content="Étudiant en BUT Informatique, je cherche un stage data de 8 à 10 semaines à partir du 7 avril 2027."
+    />
+    <meta property="og:image" content="assets/images/apercu.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Les polices d'écriture, bien épaisses, dans l'esprit du jeu -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Big+Shoulders+Display:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Les fichiers de style, un par rôle -->
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/avatar.css" />
+    <link rel="stylesheet" href="css/menu.css" />
+    <link rel="stylesheet" href="css/titres.css" />
+    <link rel="stylesheet" href="css/ath.css" />
+    <link rel="stylesheet" href="css/transition.css" />
+  </head>
+  <body>
+    <!-- Le fond qui bouge. Tout est dessiné en CSS, sans image -->
+    <div class="fond-anime" aria-hidden="true">
+      <div class="fond-rayures"></div>
+      <div class="fond-tache fond-tache--haut"></div>
+      <div class="fond-tache fond-tache--bas"></div>
+    </div>
+
+    <!-- La barre du haut : mon nom, ma ville et le bouton de son -->
+    <header class="ath ath--haut">
+      <p class="ath__identite">Portfolio // Ahmed Muhammad</p>
+      <div class="ath__droite">
+        <p class="ath__lieu">Paris // BUT Informatique</p>
+        <button type="button" id="bouton-son" class="bouton-son" aria-pressed="false">
+          <span class="bouton-son__libelle">Son</span>
+          <span class="bouton-son__etat" id="etat-son">coupé</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Le menu, en escalier -->
+    <nav class="menu" aria-label="Navigation principale">
+      <p class="menu__titre">Menu</p>
+      <ul class="menu__liste">
+        <li class="menu__element">
+          <button type="button" class="menu__lien est-actif" data-section="accueil" aria-current="page">Accueil</button>
+        </li>
+        <li class="menu__element">
+          <button type="button" class="menu__lien" data-section="projets">Projets</button>
+        </li>
+        <li class="menu__element">
+          <button type="button" class="menu__lien" data-section="competences">Compétences</button>
+        </li>
+        <li class="menu__element">
+          <button type="button" class="menu__lien" data-section="parcours">Parcours</button>
+        </li>
+        <li class="menu__element">
+          <button type="button" class="menu__lien" data-section="contact">Contact</button>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- L'avatar : une image par section, dans un panneau incliné -->
+    <div class="avatar est-absent" id="avatar" aria-hidden="true">
+      <div class="avatar__cadre">
+        <img src="assets/images/avatar-accueil.jpg" alt="" id="image-avatar" class="avatar__image" />
+      </div>
+    </div>
+
+    <main class="contenu">
+      <section class="section est-visible" id="section-accueil" aria-labelledby="titre-accueil">
+        <p class="section__surtitre">BUT Informatique &middot; 2e année</p>
+        <h1 class="section__titre titre-decoupe" id="titre-accueil">Ahmed<br />Muhammad</h1>
+        <p class="section__texte">
+          Étudiant en BUT Informatique à l'IUT de Paris &mdash; Rives de Seine.<br />
+          Je développe en Python, SQL, Java et JavaScript, et je cherche un stage orienté
+          data de 8 à 10 semaines, à partir du 7&nbsp;avril 2027.
+        </p>
+        <div class="rangee-actions">
+          <button type="button" class="bouton-action" data-section="projets">
+            Voir les projets
+          </button>
+          <button
+            type="button"
+            class="bouton-action bouton-action--secondaire"
+            data-section="contact"
+          >
+            Me contacter
+          </button>
+          <a
+            class="bouton-action bouton-action--secondaire"
+            href="https://github.com/ahmed-muhammad7"
+            >GitHub</a
+          >
+        </div>
+      </section>
+
+      <section class="section" id="section-projets" aria-labelledby="titre-projets">
+        <p class="section__surtitre">Sélection et archives</p>
+        <h2 class="section__titre titre-decoupe" id="titre-projets">Projets</h2>
+
+        <!-- Les filtres, ajoutés par js/rendu.js -->
+        <div class="filtres" id="filtres" role="group" aria-label="Filtrer par catégorie"></div>
+
+        <!-- Les projets que je mets en avant -->
+        <div class="groupe-projets">
+          <h3 class="groupe-projets__titre titre-decoupe">Sélection</h3>
+          <div class="grille-projets" id="grille-vitrine"></div>
+        </div>
+
+        <!-- Tous les autres projets -->
+        <div class="groupe-projets">
+          <h3 class="groupe-projets__titre titre-decoupe">Tous les projets</h3>
+          <div class="grille-projets" id="grille-archives"></div>
+        </div>
+
+        <p class="note-scan" id="note-scan"></p>
+      </section>
+
+      <section class="section" id="section-competences" aria-labelledby="titre-competences">
+        <p class="section__surtitre">Ce que je sais faire</p>
+        <h2 class="section__titre titre-decoupe" id="titre-competences">Compétences</h2>
+        <div class="grille-competences" id="grille-competences"></div>
+      </section>
+
+      <!-- Mon parcours, rempli avec data/parcours.json -->
+      <section class="section" id="section-parcours" aria-labelledby="titre-parcours">
+        <p class="section__surtitre">D'où je viens</p>
+        <h2 class="section__titre titre-decoupe" id="titre-parcours">Parcours</h2>
+        <div id="liste-parcours"></div>
+        <h3 class="groupe-projets__titre titre-decoupe">Centres d'intérêt</h3>
+        <ul class="interets" id="liste-interets"></ul>
+      </section>
+
+      <section class="section" id="section-contact" aria-labelledby="titre-contact">
+        <p class="section__surtitre">Disponible pour un stage</p>
+        <h2 class="section__titre titre-decoupe" id="titre-contact">Contact</h2>
+        <p class="section__texte">
+          À la recherche d'un stage en data ou en développement, de 8 à 10 semaines à partir du
+          7&nbsp;avril 2027, en région parisienne.
+        </p>
+        <ul class="liste-contact">
+          <li><a href="mailto:pro.ahmedmuhammad@gmail.com">pro.ahmedmuhammad@gmail.com</a></li>
+          <li><a href="https://github.com/ahmed-muhammad7">github.com/ahmed-muhammad7</a></li>
+          <li><a href="https://www.linkedin.com/in/ahmed-muhammad-b53318398/">linkedin.com/in/ahmed-muhammad-b53318398</a></li>
+        </ul>
+        <p class="note-credits">Sons issus de Persona 5 &copy; ATLUS / SEGA. Images générées par ChatGPT. Site personnel, non officiel.</p>
+      </section>
+    </main>
+
+    <!-- Les trois bandes de l'animation entre deux sections. La rouge est écrite en
+         dernier, donc elle est au-dessus et part en premier. -->
+    <div class="transition" id="transition" aria-hidden="true">
+      <div class="transition__bande transition__bande--noire"></div>
+      <div class="transition__bande transition__bande--blanche"></div>
+      <div class="transition__bande transition__bande--rouge"></div>
+    </div>
+
+    <!-- La barre du bas : les boutons façon manette et l'heure. Les boutons sont gérés
+         par js/manette.js et l'heure par js/ath.js. -->
+    <footer class="ath ath--bas">
+      <div class="manette" role="group" aria-label="Commandes">
+        <button
+          type="button"
+          class="manette__bouton"
+          id="bouton-select"
+          aria-keyshortcuts="ArrowDown ArrowUp"
+        >
+          <kbd class="manette__touche manette__touche--fleches" aria-hidden="true"
+            >&uarr;&darr;</kbd
+          >
+          Select<span class="visuellement-cache"> : élément suivant</span>
+        </button>
+        <button type="button" class="manette__bouton" id="bouton-confirm" aria-keyshortcuts="Enter">
+          <kbd class="manette__touche" aria-hidden="true">Entrée</kbd>
+          Confirm<span class="visuellement-cache"> : ouvrir l'élément sélectionné</span>
+        </button>
+        <button type="button" class="manette__bouton" id="bouton-back" aria-keyshortcuts="Escape">
+          <kbd class="manette__touche" aria-hidden="true">Échap</kbd>
+          Back<span class="visuellement-cache"> : section précédente</span>
+        </button>
+      </div>
+      <p class="ath__heure" id="heure-ath"></p>
+    </footer>
+
+    <!-- Message affiché si le visiteur a désactivé JavaScript -->
+    <noscript>
+      <p class="sans-script">
+        Ce site a besoin de JavaScript. Pour me contacter : pro.ahmedmuhammad@gmail.com
+      </p>
+    </noscript>
+
+    <!-- Le seul script à appeler : il charge tous les autres -->
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

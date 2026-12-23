@@ -1,0 +1,137 @@
+/* ==========================================================================
+   menu.css — le menu en escalier et le bouton de son
+   ========================================================================== */
+
+.menu {
+  left: 0;
+  padding: 5vh 0 0 2vw;
+  position: fixed;
+  top: var(--hauteur-ath);
+  z-index: 3;
+}
+
+.menu__titre {
+  color: var(--blanc);
+  font-family: var(--police-titre);
+  font-size: 15px;
+  letter-spacing: 0.3em;
+  margin-bottom: 18px;
+  opacity: 0.5;
+  text-transform: uppercase;
+  transform: skewX(var(--inclinaison));
+}
+
+.menu__liste {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+/* L'escalier : chaque bouton est décalé de 22 pixels de plus que le précédent. */
+.menu__element:nth-child(1) { margin-left: 0; }
+.menu__element:nth-child(2) { margin-left: 22px; }
+.menu__element:nth-child(3) { margin-left: 44px; }
+.menu__element:nth-child(4) { margin-left: 66px; }
+.menu__element:nth-child(5) { margin-left: 88px; }
+
+.menu__lien {
+  background-color: var(--blanc);
+  color: var(--noir);
+  display: block;
+  font-family: var(--police-titre);
+  font-size: 22px;
+  letter-spacing: 0.02em;
+  min-width: 190px;
+  padding: 7px 20px;
+  text-align: left;
+  text-transform: uppercase;
+  transform: skewX(var(--inclinaison));
+  transition: transform var(--duree-coupe) steps(2),
+              background-color var(--duree-coupe) steps(2),
+              color var(--duree-coupe) steps(2);
+}
+
+.menu__lien:hover {
+  transform: skewX(var(--inclinaison)) translateX(14px);
+}
+
+/* Le bouton de la section où on est : plus grand, rouge, avec un double contour. */
+.menu__lien.est-actif {
+  background-color: var(--rouge);
+  box-shadow: 0 0 0 3px var(--noir), 0 0 0 7px var(--blanc);
+  color: var(--blanc);
+  font-size: 28px;
+  padding: 11px 24px;
+  transform: skewX(var(--inclinaison)) translateX(26px);
+}
+
+/* --- Le bouton de son ------------------------------------------------------
+   Le son est coupé au départ, pour ne pas surprendre les gens. */
+
+.bouton-son {
+  border: 2px solid var(--blanc);
+  display: flex;
+  font-family: var(--police-titre);
+  font-size: 14px;
+  gap: 8px;
+  letter-spacing: 0.1em;
+  padding: 3px 14px;
+  text-transform: uppercase;
+  transform: skewX(var(--inclinaison));
+  transition: background-color var(--duree-coupe) steps(2);
+}
+
+.bouton-son:hover {
+  background-color: var(--noir-doux);
+}
+
+.bouton-son[aria-pressed="true"] {
+  background-color: var(--rouge);
+  border-color: var(--rouge);
+}
+
+.bouton-son__etat {
+  opacity: 0.75;
+}
+
+/* --- Sur téléphone : le menu passe en haut ------------------------------ */
+
+@media (max-width: 900px) {
+  .menu {
+    background-color: var(--noir);
+    padding: 10px 2vw;
+    width: 100%;
+  }
+
+  .menu__titre {
+    display: none;
+  }
+
+  .menu__liste {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: clamp(7px, 2vw, 16px);
+  }
+
+  .menu__element {
+    margin-left: 0 !important;
+  }
+
+  .menu__lien {
+    font-size: 13px;
+    min-width: 0;
+    padding: 10px 6px;
+  }
+
+  /* Pas de décalage au survol : le bouton passerait par-dessus son voisin. */
+  .menu__lien:hover {
+    transform: skewX(var(--inclinaison));
+  }
+
+  .menu__lien.est-actif {
+    font-size: 13px;
+    box-shadow: none;
+    padding: 10px 6px;
+    transform: skewX(var(--inclinaison));
+  }
+}

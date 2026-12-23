@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+node_modules/
+*.log
+
+# Mots de passe et clés
+.env
+.env.*
+
+# Réglages personnels et images de travail
+.vscode/
+.prettierrc
+assets/images/originaux/
