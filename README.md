@@ -1,9 +1,39 @@
-# Portfolio — Ahmed Muhammad
+# Portfolio : Ahmed Muhammad
 
-Portfolio personnel, en HTML, CSS et JavaScript, sans framework ni etape de build.
-Direction artistique inspiree des menus de Persona 5 Royal, construite en CSS.
-Les sons viennent du jeu (© ATLUS / SEGA) et les portraits sont generes par ChatGPT.
-Site personnel, non officiel.
+Mon portfolio, pour présenter mes projets et mon parcours. Je cherche un stage
+data de 8 à 10 semaines à partir du 7 avril 2027.
+
+## Pourquoi ce site
+
+L'idée m'est venue en jouant à Persona 5 Royal. J'ai adoré l'univers et le style
+graphique : les grands aplats rouges et noirs, les titres découpés, les bandes
+qui glissent d'une page à l'autre. J'ai voulu retrouver cette ambiance pour
+présenter mes projets. C'est mon premier projet de la licence, et j'ai voulu le
+faire bien.
+
+## Ce que contient le site
+
+- **Accueil** : qui je suis et ce que je cherche
+- **Projets** : mes travaux, avec des filtres par catégorie et un bouton pour
+  tester le projet en ligne ou voir son code
+- **Compétences** : les langages, outils et librairies que j'utilise
+- **Parcours** : formation, engagements, expérience
+- **Contact** : mes coordonnées
+
+## Technologies
+
+- **HTML, CSS et JavaScript** (modules ES), sans framework et sans étape de build
+- Les données (projets, compétences, parcours) sont dans des fichiers JSON du
+  dossier `data/`, pour ajouter un projet sans toucher au code
+- Les sons sont lus avec la Web Audio API
+- Hébergement : Vercel, site statique
+
+## Crédits
+
+- Sons : issus de Persona 5, © ATLUS / SEGA
+- Portraits : générés avec ChatGPT
+- Police : Anton et Big Shoulders Display (Google Fonts)
+- Site personnel, non officiel.
 
 ## Lancer le site en local
 
